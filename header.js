@@ -4,19 +4,14 @@
 
 const header = document.querySelector('.header');
 
-// On phones the header sticks at a negative top, once its logo has scrolled away
-const update = () => {
-  const stuckAt = -parseFloat(getComputedStyle(header).top);
-  header.classList.toggle('is-stuck', scrollY > stuckAt);
-};
+const update = () => header.classList.toggle('is-stuck', scrollY > 0);
 addEventListener('scroll', update, { passive: true });
-addEventListener('resize', update);
 update();
 
 // Only Chromium can use an SVG filter as a backdrop
 if (/Chrome\//.test(navigator.userAgent)) {
-  const BEZEL = 32; // height of the curved bottom edge, in px
-  const BEND = 48; // how far the edge shifts what's behind it, in px
+  const BEZEL = 26; // height of the curved bottom edge, in px
+  const BEND = 36; // how far the edge shifts what's behind it, in px
 
   document.body.insertAdjacentHTML('beforeend', `
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
