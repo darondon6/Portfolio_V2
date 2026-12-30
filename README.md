@@ -9,4 +9,4 @@ A static, single-page site. There is no build step: open `index.html`, or serve 
 To finish:
 
 - Replace the four placeholder projects (title, description, tags, cover image)
-- Add an `href` to WIP and Resume in the header
+- Add an `href` to WIP in the header
