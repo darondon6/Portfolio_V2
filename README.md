@@ -4,6 +4,7 @@ A static, single-page site. There is no build step: open `index.html`, or serve 
 
 - `index.html`: all content
 - `styles.css`: design tokens at the top, then one section per part of the page
+- `header.js`: the glass effect on the sticky header
 - `assets/`: logo and the Google Sans font
 
 To finish:

@@ -34,6 +34,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 144px; /* clears the sticky header */
   -webkit-text-size-adjust: 100%;
 }
 
@@ -83,7 +84,7 @@ a:focus-visible {
   position: absolute;
   top: -100px;
   left: var(--margin);
-  z-index: 1;
+  z-index: 3;
   padding: 8px 12px;
   background: var(--accent);
 }
@@ -92,13 +93,57 @@ a:focus-visible {
   top: 8px;
 }
 
-/* Header */
+/* Header: stays at the top, and turns to glass once the page scrolls under it
+   (header.js adds the classes) */
 
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 40px;
-  padding: 28px var(--margin) 0;
+  height: 120px;
+  padding: 28px var(--margin) 27px;
+}
+
+/* ::before bends and blurs the page behind; ::after tints it so the links stay
+   readable, clearing towards the bottom edge where the glass bends */
+.header::before,
+.header::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--glass-top, 0) 0 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.header::before {
+  -webkit-backdrop-filter: blur(10px) saturate(1.6);
+  backdrop-filter: blur(10px) saturate(1.6);
+  box-shadow:
+    inset 0 -1px 0 rgb(255 255 255 / 0.7),
+    inset 0 -3px 4px rgb(255 255 255 / 0.5),
+    0 0.5px 0 rgb(31 36 40 / 0.14),
+    0 8px 28px rgb(31 36 40 / 0.1);
+}
+
+.header.has-refraction::before {
+  backdrop-filter: blur(4px) url("#liquid-glass") saturate(1.6);
+}
+
+.header::after {
+  background: linear-gradient(
+    rgb(252 252 253 / 0.66) calc(100% - 24px),
+    rgb(252 252 253 / 0.12)
+  );
+}
+
+.header.is-stuck::before,
+.header.is-stuck::after {
+  opacity: 1;
 }
 
 .header__logo {
@@ -134,7 +179,7 @@ a:focus-visible {
 
 .hero {
   max-width: 1440px;
-  margin-top: clamp(96px, 17.78vw, 256px);
+  margin-top: clamp(88px, 15.9vw, 229px);
   padding-left: 13.96%;
   padding-right: var(--margin);
 }
@@ -147,10 +192,6 @@ a:focus-visible {
 
 .hero h1 span {
   display: block;
-}
-
-.hero__tag {
-  width: fit-content;
 }
 
 .hero__now {
@@ -231,7 +272,6 @@ a:focus-visible {
   box-sizing: content-box;
   margin-top: clamp(120px, 16.67vw, 240px);
   margin-left: calc(var(--margin) + (100% - 2 * var(--margin) + var(--gutter)) / 4);
-  scroll-margin-top: 40px;
 }
 
 .about p {
@@ -270,6 +310,12 @@ a:focus-visible {
   border-radius: 4px;
   background: var(--accent);
   font-size: 12px;
+}
+
+.hero__tag {
+  width: fit-content;
+  font-size: 14px;
+  font-weight: var(--bold);
 }
 
 .tags--tight {
@@ -335,11 +381,20 @@ a:focus-visible {
     --margin: 20px;
   }
 
+  html {
+    scroll-padding-top: 76px;
+  }
+
+  /* The logo scrolls away and only the links stick */
   .header {
+    --glass-top: 101px;
+
+    top: -101px;
+    height: auto;
     flex-direction: column;
     align-items: stretch;
     gap: 24px;
-    padding-top: 20px;
+    padding-block: 20px 8px;
   }
 
   .header__logo {
@@ -365,8 +420,19 @@ a:focus-visible {
   }
 }
 
+@media (prefers-reduced-transparency: reduce) {
+  .header::after {
+    background: var(--background);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .header::before,
+  .header::after {
+    transition: none;
   }
 }
