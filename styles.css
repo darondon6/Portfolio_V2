@@ -1,0 +1,384 @@
+/* SF Pro can't be served as a web font. Apple devices use their built-in copy
+   (index.html adds the "apple" class); everything else gets Inter, the closest
+   open match. */
+@font-face {
+  font-family: "Inter Variable";
+  src: url("assets/fonts/inter-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  --background: #fcfcfd;
+  --heading: #1f2428;
+  --text: #30373e;
+  --muted: #657583;
+  --surface: #f1f2f4;
+  --accent: #0df27f;
+
+  /* SF Pro's own weight values, as used in the Figma file */
+  --light: 274;
+  --regular: 400;
+  --medium: 510;
+  --semibold: 590;
+
+  --margin: 40px;
+  --gutter: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: var(--regular) 16px/24px "Inter Variable", system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+.apple body {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter Variable", sans-serif;
+}
+
+/* Inter runs slightly wider than SF Pro at display sizes */
+html:not(.apple) :is(h1, .footer) {
+  letter-spacing: -0.012em;
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h3 {
+  font-size: 16px;
+  font-weight: var(--medium);
+  line-height: 24px;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.skip {
+  position: absolute;
+  top: -100px;
+  left: var(--margin);
+  z-index: 1;
+  padding: 8px 12px;
+  background: var(--accent);
+}
+
+.skip:focus {
+  top: 8px;
+}
+
+/* Header */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 28px var(--margin) 0;
+}
+
+.header__logo {
+  flex: none;
+}
+
+.header__logo img {
+  display: block;
+}
+
+.header nav {
+  flex: 1;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: var(--medium);
+  white-space: nowrap;
+}
+
+.nav a {
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.nav a[href]:hover {
+  text-decoration: underline;
+}
+
+/* Hero */
+
+.hero {
+  max-width: 1440px;
+  margin-top: clamp(96px, 26.9vw, 387px);
+  padding-left: 18.82%;
+  padding-right: var(--margin);
+}
+
+.hero h1 {
+  font-size: clamp(36px, 11.3vw, 64px);
+  font-weight: var(--medium);
+  line-height: 1.19;
+}
+
+.hero__role {
+  margin-top: 8px;
+}
+
+.hero__intro {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+  color: var(--muted);
+  font-weight: var(--light);
+  line-height: 26px;
+}
+
+.hero__now {
+  line-height: 24px;
+}
+
+.hero__now a {
+  font-weight: var(--medium);
+  text-underline-position: from-font;
+}
+
+.hero__now a:hover {
+  color: var(--text);
+}
+
+/* Work */
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 48px var(--gutter);
+  margin-top: 66px;
+  padding: 0 var(--margin);
+}
+
+.project {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.project__cover {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 40px;
+  background: var(--text);
+}
+
+.project__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project__text h3,
+.project__text p {
+  line-height: 26px;
+}
+
+.project__text p {
+  font-weight: var(--light);
+}
+
+.project__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project__tags li {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--heading);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+/* About: starts on the second project column */
+
+.about {
+  display: grid;
+  gap: 40px;
+  max-width: 694px;
+  box-sizing: content-box;
+  margin-top: clamp(120px, 16.1vw, 232px);
+  margin-left: calc(var(--margin) + (100% - 2 * var(--margin) + var(--gutter)) / 4);
+  scroll-margin-top: 40px;
+}
+
+.about p {
+  max-width: 668px;
+  font-weight: var(--light);
+  line-height: 26px;
+}
+
+.about__story h2 {
+  max-width: 668px;
+  margin-bottom: 24px;
+  color: var(--heading);
+  font-size: 32px;
+  font-weight: var(--semibold);
+  line-height: 42px;
+}
+
+.about__story p + p {
+  margin-top: 26px;
+}
+
+.about__block {
+  display: grid;
+  gap: 16px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px; /* 4px above and below each row break makes 8px between rows */
+}
+
+.tags li {
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: var(--accent);
+  font-size: 12px;
+}
+
+.tags--tight {
+  gap: 8px;
+}
+
+/* Keeps the design's row breaks while there is room for them */
+.tags .tags__break {
+  flex-basis: 100%;
+  height: 0;
+  padding: 0;
+}
+
+/* Oversized name, cropped by the left and bottom edges of the page */
+
+.footer {
+  height: 11.32vw;
+  margin-top: clamp(160px, 36.67vw, 528px);
+  margin-left: -1.46vw;
+  overflow: hidden;
+  font-size: 13.195vw;
+  font-weight: var(--medium);
+  line-height: 1.195;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Tablet */
+
+@media (max-width: 1080px) {
+  .projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about {
+    margin-left: 18.82%;
+    padding-right: var(--margin);
+  }
+}
+
+@media (max-width: 860px) {
+  .hero {
+    padding-left: var(--margin);
+  }
+
+  .about {
+    margin-left: var(--margin);
+  }
+
+  .tags {
+    gap: 8px;
+  }
+
+  .tags .tags__break {
+    display: none;
+  }
+}
+
+/* Phone */
+
+@media (max-width: 600px) {
+  :root {
+    --margin: 20px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    padding-top: 20px;
+  }
+
+  .header__logo {
+    align-self: flex-start;
+  }
+
+  .nav {
+    gap: 10px;
+  }
+
+  .nav a {
+    display: block;
+    padding: 10px 0;
+  }
+
+  .projects {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about__story h2 {
+    font-size: 26px;
+    line-height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
