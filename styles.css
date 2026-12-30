@@ -34,7 +34,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 144px; /* clears the sticky header */
+  scroll-padding-top: 124px; /* clears the sticky header */
   -webkit-text-size-adjust: 100%;
 }
 
@@ -103,8 +103,8 @@ a:focus-visible {
   display: flex;
   align-items: center;
   gap: 40px;
-  height: 120px;
-  padding: 28px var(--margin) 27px;
+  height: 100px;
+  padding: 0 var(--margin);
 }
 
 /* ::before bends and blurs the page behind; ::after tints it so the links stay
@@ -174,7 +174,7 @@ a:focus-visible {
 
 .hero {
   max-width: 1440px;
-  margin-top: clamp(88px, 15.97vw, 230px);
+  margin-top: clamp(88px, 17.36vw, 250px);
   padding-left: 13.96%;
   padding-right: var(--margin);
 }
