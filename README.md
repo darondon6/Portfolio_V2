@@ -4,7 +4,7 @@ A static, single-page site. There is no build step: open `index.html`, or serve 
 
 - `index.html`: all content
 - `styles.css`: design tokens at the top, then one section per part of the page
-- `assets/`: logo and the Inter font (used where SF Pro isn't available)
+- `assets/`: logo and the Google Sans font
 
 To finish:
 

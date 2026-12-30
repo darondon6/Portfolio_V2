@@ -1,10 +1,9 @@
-/* SF Pro can't be served as a web font. Apple devices use their built-in copy
-   (index.html adds the "apple" class); everything else gets Inter, the closest
-   open match. */
+/* Google Sans, served from this folder. Its weights run from 400 to 700. */
 @font-face {
-  font-family: "Inter Variable";
-  src: url("assets/fonts/inter-latin-opsz-normal.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Google Sans";
+  src: url("assets/fonts/google-sans-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
   font-display: swap;
 }
 
@@ -18,11 +17,10 @@
   --surface: #f1f2f4;
   --accent: #0df27f;
 
-  /* SF Pro's own weight values, as used in the Figma file */
-  --light: 274;
+  /* The Figma file's light text uses regular: Google Sans has no lighter weight */
   --regular: 400;
-  --medium: 510;
-  --semibold: 590;
+  --medium: 500;
+  --semibold: 600;
 
   --margin: 40px;
   --gutter: 24px;
@@ -43,17 +41,9 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--text);
-  font: var(--regular) 16px/24px "Inter Variable", system-ui, sans-serif;
+  font: var(--regular) 16px/24px "Google Sans", sans-serif;
+  font-optical-sizing: auto;
   overflow-x: clip;
-}
-
-.apple body {
-  font-family: -apple-system, BlinkMacSystemFont, "Inter Variable", sans-serif;
-}
-
-/* Inter runs slightly wider than SF Pro at display sizes */
-html:not(.apple) :is(h1, .footer) {
-  letter-spacing: -0.012em;
 }
 
 h1, h2, h3, p, ul {
@@ -164,7 +154,7 @@ a:focus-visible {
   gap: 8px;
   margin-top: 24px;
   color: var(--muted);
-  font-weight: var(--light);
+  font-weight: var(--regular);
   line-height: 26px;
 }
 
@@ -217,7 +207,7 @@ a:focus-visible {
 }
 
 .project__text p {
-  font-weight: var(--light);
+  font-weight: var(--regular);
 }
 
 .project__tags {
@@ -249,12 +239,11 @@ a:focus-visible {
 
 .about p {
   max-width: 668px;
-  font-weight: var(--light);
+  font-weight: var(--regular);
   line-height: 26px;
 }
 
 .about__story h2 {
-  max-width: 668px;
   margin-bottom: 24px;
   color: var(--heading);
   font-size: 32px;
