@@ -4,38 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daniel Rondón, Product Designer</title>
-  <meta name="claude:search" content="A one-page product designer portfolio. It opens with the designer's name and role, then a row of four project cards, an about section with skills, tools and languages, and an oversized name at the foot. Near-white page with charcoal text and bright green tags.">
+  <meta name="claude:search" content="A one-page product designer portfolio. It opens with a short greeting and a large statement of experience, then a row of four project cards, an about section with skills, tools and languages, and an oversized name at the foot. Near-white page with charcoal text and bright green tags.">
   <meta name="description" content="14+ years designing digital products across Fintech, EdTech, and SaaS.">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <script>if (/Mac|iPhone|iPad/.test(navigator.platform)) document.documentElement.classList.add('apple')</script>
   <link rel="stylesheet" href="styles.css">
+  <script src="header.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="header">
-    <a class="header__logo" href="#top" aria-label="Daniel Rondón, home">
-      <img src="assets/logo.svg" width="91" height="65" alt="">
-    </a>
     <nav aria-label="Main">
       <ul class="nav">
         <li><a href="#work">Work(4)</a></li>
         <li><a href="#about">About me</a></li>
-        <!-- WIP and Resume have no destination yet: add an href to turn each into a link. -->
+        <!-- WIP has no destination yet: add an href to turn it into a link. -->
         <li><a>WIP(1)</a></li>
-        <li><a>Resume</a></li>
+        <li><a href="https://drive.google.com/file/d/14vybVZJbFJIomxpsWz18UuVHZLmeL8zP/view?usp=sharing" target="_blank" rel="noopener">Resume</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero">
-      <h1>Daniel Rondón</h1>
-      <p class="hero__role">Product Designer</p>
-      <div class="hero__intro">
-        <p>14+ years designing digital products across Fintech, EdTech, and SaaS. I’ve been around long.</p>
-        <p class="hero__now">Currently - Product designer <a href="https://www.blossom.net/" target="_blank" rel="noopener">@Blossom</a></p>
-      </div>
+      <img class="hero__logo" src="assets/logo.svg" width="91" height="65" alt="">
+      <p class="hero__tag">Hi! I’m Daniel, Product Designer</p>
+      <h1>
+        <span>14+ years designing digital products across Fintech, EdTech, and SaaS.</span>
+        <span>I’ve been around long.</span>
+      </h1>
+      <p class="hero__now">Currently - Product designer <a href="https://www.blossom.net/" target="_blank" rel="noopener">@Blossom</a></p>
     </section>
 
     <section id="work" aria-label="Work">

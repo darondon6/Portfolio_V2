@@ -4,9 +4,10 @@ A static, single-page site. There is no build step: open `index.html`, or serve 
 
 - `index.html`: all content
 - `styles.css`: design tokens at the top, then one section per part of the page
-- `assets/`: logo and the Inter font (used where SF Pro isn't available)
+- `header.js`: the glass effect on the sticky header
+- `assets/`: logo and the Google Sans font
 
 To finish:
 
 - Replace the four placeholder projects (title, description, tags, cover image)
-- Add an `href` to WIP and Resume in the header
+- Add an `href` to WIP in the header
