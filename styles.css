@@ -134,28 +134,28 @@ a:focus-visible {
 
 .hero {
   max-width: 1440px;
-  margin-top: clamp(96px, 24.5vw, 353px);
+  margin-top: clamp(96px, 17.78vw, 256px);
   padding-left: 13.96%;
   padding-right: var(--margin);
 }
 
 .hero h1 {
-  font-size: clamp(36px, 11.3vw, 96px);
+  font-size: clamp(34px, 5.2vw, 56px);
   font-weight: var(--medium);
   line-height: 1.25;
 }
 
-.hero__role {
-  font-size: 20px;
-  line-height: 25px;
+.hero h1 span {
+  display: block;
 }
 
-.hero__intro {
-  display: grid;
-  gap: 8px;
+.hero__tag {
+  width: fit-content;
+}
+
+.hero__now {
   margin-top: 24px;
   color: var(--muted);
-  font-weight: var(--regular);
   line-height: 20px;
 }
 
@@ -174,7 +174,7 @@ a:focus-visible {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 48px var(--gutter);
-  margin-top: 73px;
+  margin-top: 97px;
   padding: 0 var(--margin);
 }
 
@@ -264,7 +264,8 @@ a:focus-visible {
   gap: 4px 12px; /* 4px above and below each row break makes 8px between rows */
 }
 
-.tags li {
+.tags li,
+.hero__tag {
   padding: 6px 12px;
   border-radius: 4px;
   background: var(--accent);
@@ -312,11 +313,6 @@ a:focus-visible {
 @media (max-width: 860px) {
   .hero {
     padding-left: var(--margin);
-  }
-
-  /* The intro wraps here, so it needs looser lines */
-  .hero__intro {
-    line-height: 24px;
   }
 
   .about {
